@@ -1,0 +1,17 @@
+# Chrome + Xvfb + noVNC Docker
+
+/node_modules
+*.log
+.DS_Store
+.env
+.env.local
+downloads/
+chrome-profile/
+*.pyc
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/

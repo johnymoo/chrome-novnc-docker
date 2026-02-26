@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  chrome-novnc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: chrome-novnc:latest
+    container_name: chrome-novnc
+    ports:
+      - "8080:8080"  # noVNC web interface
+      - "5900:5900"  # VNC server
+      - "9222:9222"  # Chrome DevTools Protocol
+    environment:
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1080
+      - SCREEN_DEPTH=24
+      # Uncomment to set VNC password
+      # - VNC_PASSWORD=your_secure_password
+    volumes:
+      # Persist downloads
+      - ./downloads:/home/chrome/downloads
+      # Optional: mount custom Chrome profile
+      # - ./chrome-profile:/home/chrome/.config/google-chrome
+    restart: unless-stopped
+    shm_size: '2gb'  # Increase shared memory for Chrome
+    # Optional: resource limits
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 4G
+    #     reservations:
+    #       cpus: '1'
+    #       memory: 2G
+
+  # Optional: nginx reverse proxy with SSL
+  # nginx:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - chrome-novnc
+  #   restart: unless-stopped
